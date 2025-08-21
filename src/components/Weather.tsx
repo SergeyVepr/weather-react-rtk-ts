@@ -1,4 +1,3 @@
-
 import {useAppSelector} from "../app/hooks.ts";
 
 const Weather = () => {
@@ -15,7 +14,7 @@ const message = useAppSelector(state => state.message);
                     <p>Sunset: {weather.sunset}</p>
                 </>
             }
-            {message}
+        {message}
         </div>
     )
 

@@ -1,14 +1,16 @@
 import {createSlice} from "@reduxjs/toolkit";
+import {fetchWeather} from "../api/fetchWeather.ts";
 
 
 const messageSlice = createSlice({
     name: "message",
     initialState: 'Enter city name' as string,
-    reducers: {
-        setMessage: (_state, action)  => action.payload,
-    }
+    reducers: {},
+    extraReducers: builder => builder
+        .addCase(fetchWeather.pending, () => 'loading')
+        .addCase(fetchWeather.rejected, () => 'Ops...Fail try again')
+        .addCase(fetchWeather.fulfilled, () => '')
 })
 
 
-export const {setMessage} = messageSlice.actions;
 export default messageSlice.reducer;
