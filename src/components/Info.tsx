@@ -3,7 +3,7 @@ import type {RootState} from "../app/store.ts";
 
 
 const Info = () => {
-    const city = useAppSelector<RootState, string>(state => state.weather.city);
+    const city = useAppSelector<RootState, string>(state => state.city);
 
     return (
 
