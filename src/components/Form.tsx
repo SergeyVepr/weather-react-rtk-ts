@@ -8,8 +8,11 @@ const Form = () => {
 
     const getCity = (e:FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const city = e.currentTarget.city.value.trim();
-        dispatch(setCity(city));
+        const formData = new FormData(e.currentTarget);
+        const city = String(formData.get('city') ?? '').trim();
+        if (city) {
+            dispatch(setCity(city.toLowerCase()));
+        }
     }
     return (
         <form onSubmit={getCity}>

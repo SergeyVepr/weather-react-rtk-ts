@@ -3,34 +3,31 @@ import {useGetWeatherByCityQuery} from "../features/api/weatherApi";
 
 const Weather = () => {
     const city = useAppSelector(state => state.city);
-    const {data, error, isLoading} = useGetWeatherByCityQuery(city);
+    const {data, error, isLoading} = useGetWeatherByCityQuery(city, { skip: !city });
 
-    if(!city ) {
-        if(!city) {
-            return <div className={'infoWeath'} >Enter city name</div>
-        }
+    if (!city) {
+        return <div className={'infoWeath'}>Enter city name</div>
     }
 
-    if(isLoading) {
+    if (isLoading) {
         return <div className={'infoWeath'}>Loading...</div>;
     }
 
-    if(error) {
+    if (error) {
         return <div className={'infoWeath'}>Enter correct city name</div>;
     }
     return (
         <div className={'infoWeath'}>
-            {!!data &&
+            {!!data && (
                 <>
-                    <p>Location: {data.sys.country}, {data.name}</p>
-                    <p>Temp: {data.main.temp}</p>
-                    <p>Pressure: {data.main.pressure}</p>
-                    <p>Sunset: {new Date(data.sys.sunset *1000).toLocaleString()}</p>
+                    <p>Location: {data.country}, {data.city}</p>
+                    <p>Temp: {data.temp}</p>
+                    <p>Pressure: {data.pressure}</p>
+                    <p>Sunset: {data.sunset}</p>
                 </>
-            }
+            )}
         </div>
     )
-
 }
 
 export default Weather;

@@ -6,11 +6,9 @@ const Info = () => {
     const city = useAppSelector<RootState, string>(state => state.city);
 
     return (
-
         <div>
-            <h1>Weather application</h1>\
-            {!city ? <p>Your city weather </p> : <p> Your city, {city}</p>}
-
+            <h1>Weather application</h1>
+            {!city ? <p>Your city weather </p> : <p>Your city, {city}</p>}
         </div>
     );
 }
